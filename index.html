@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>POCLaunch | Meme Token Deployer</title>
+    <meta
+      name="description"
+      content="POCLaunch helps users deploy meme tokens on POC Testnet in one simple flow."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="particle-field" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+
+    <main class="page-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-kicker">POCLaunch</div>
+          <p class="brand-caption">Launch meme tokens on POC Testnet</p>
+        </div>
+
+        <div class="wallet-area">
+          <button id="connect-wallet" type="button" class="wallet-button">
+            Connect Wallet
+          </button>
+
+          <div id="wallet-menu" class="wallet-menu hidden">
+            <button id="copy-address" type="button" class="wallet-menu-item">
+              Copy Address
+            </button>
+            <button id="disconnect-wallet" type="button" class="wallet-menu-item wallet-menu-danger">
+              Disconnect
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-layout">
+        <section class="panel hero-panel">
+          <div class="eyebrow">Cyberpunk Launchpad</div>
+          <h1 class="hero-title">
+            Launch Your Meme Token
+            <span>on POC</span>
+          </h1>
+          <p class="hero-subtitle">
+            POCLaunch is a simple meme token deployer for POC Testnet. Connect your
+            wallet, fill in the token details, and deploy in one smooth flow.
+          </p>
+
+          <div class="guide-grid">
+            <article class="guide-card">
+              <span class="guide-index">01</span>
+              <h2>Connect Wallet</h2>
+              <p>Use the wallet button in the top-right corner to get started.</p>
+            </article>
+            <article class="guide-card">
+              <span class="guide-index">02</span>
+              <h2>Fill Token Info</h2>
+              <p>Enter the token name, symbol, total supply, and decimals.</p>
+            </article>
+            <article class="guide-card">
+              <span class="guide-index">03</span>
+              <h2>Deploy</h2>
+              <p>Click deploy, switch to the correct network automatically, and confirm in wallet.</p>
+            </article>
+          </div>
+        </section>
+
+        <form id="deploy-form" class="panel form-panel">
+          <div class="section-header">
+            <div>
+              <h2>Token Setup</h2>
+              <p>Everything you need to deploy, in one clean form.</p>
+            </div>
+            <div id="status-pill" class="status-pill idle">Not Connected</div>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span class="field-label">Token Name</span>
+              <input id="token-name" name="tokenName" value="" placeholder="Token name" required />
+            </label>
+
+            <label class="field field-full">
+              <span class="field-label">Symbol</span>
+              <input id="token-symbol" name="tokenSymbol" value="" placeholder="Symbol" maxlength="11" required />
+            </label>
+
+            <label class="field field-full">
+              <span class="field-label">Total Supply</span>
+              <input id="token-supply" name="tokenSupply" value="" placeholder="1,000,000,000" inputmode="decimal" required />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Decimals</span>
+              <input id="token-decimals" name="tokenDecimals" value="" placeholder="18" inputmode="numeric" required />
+            </label>
+          </div>
+
+          <button id="deploy-token" type="submit" class="btn btn-primary deploy-button">
+            Deploy Token
+          </button>
+
+          <div id="error-box" class="message error hidden"></div>
+          <div id="status-box" class="message success">
+            Connect your wallet, then deploy when you're ready.
+          </div>
+
+          <div id="deploy-links" class="chip-row hidden">
+            <a id="tx-link" class="chip-link" target="_blank" rel="noreferrer">View Tx</a>
+            <a id="contract-link" class="chip-link" target="_blank" rel="noreferrer">View Contract</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
